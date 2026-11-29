@@ -6,7 +6,7 @@ This file provides guidance to AI coding agents (Claude Code, Cursor, Copilot, A
 
 ## Project-local native workflow
 
-For native iOS/Swift work or native workflow integration, read [the native skill routing contract](docs/native-skill-routing.md) before selecting skills or delegating. Use its role/task mapping and exact checked-in `.agents/skills` paths; the Lead must pass the selected paths and this contract to each delegated native task. This project overlay takes precedence over conflicting generic UI mappings or shared role skill preferences. Web-only work retains the existing routing.
+For native iOS/Swift work or native workflow integration, read [the native skill routing contract](docs/native-skill-routing.md) before selecting skills or delegating. Use its role/task mapping and exact checked-in `.agents/skills` paths; the main session (Lead) must pass the selected paths and this contract to each delegated native task. This project overlay takes precedence over conflicting generic UI mappings or shared role skill preferences. Web-only work retains the existing routing.
 
 
 ## Repository Overview
@@ -83,7 +83,7 @@ This repo has three composable layers. They have different jobs and should not b
 
 Composition rule: **the user (or a slash command) is the orchestrator. Personas do not invoke other personas.** A persona may invoke skills.
 
-The only multi-persona orchestration pattern this repo endorses is **parallel fan-out with a merge step** — used by `/ship` to run `code-reviewer`, `security-auditor`, and `test-engineer` concurrently and synthesize their reports. Do not build a "router" persona that decides which other persona to call; that's the job of slash commands and intent mapping.
+Supported composition includes **parallel fan-out with a merge step**, used by `/ship`, and **main-session-owned execution of an approved plan**, used by `/build auto`. Read [the shared lifecycle contract](references/task-lifecycle.md) for file/tracker authority, approval reuse, mandatory independent review in both build modes, role fallback, QA and delivery boundaries. Do not build a "router" persona that decides which other persona to call; that's the job of slash commands and intent mapping.
 
 See [docs/agents.md](docs/agents.md) for the decision matrix and [references/orchestration-patterns.md](references/orchestration-patterns.md) for the full pattern catalog.
 

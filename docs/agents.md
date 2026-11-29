@@ -20,7 +20,7 @@ Three layers, each with a distinct job:
 | **Persona** | A role with a perspective and an output format | `code-reviewer` | The *who* — adopts a viewpoint, produces a report |
 | **Command** | A user-facing entry point | `/review`, `/ship` | The *when* — composes personas and skills |
 
-The user (or a slash command) is the orchestrator. **Personas do not call other personas.** Skills are mandatory hops inside a persona's workflow.
+The user, main session or an explicit command is the orchestrator. **Personas do not call other personas.** Skills are mandatory hops inside a persona's workflow.
 
 ## When to use each
 
@@ -46,7 +46,7 @@ Pick this only when **independent** investigations can run in parallel and produ
 
 - `/ship` → fans out to `code-reviewer` + `security-auditor` + `test-engineer` in parallel, then synthesizes their reports into a go/no-go decision
 
-This is the only orchestration pattern this repo endorses. See [references/orchestration-patterns.md](../references/orchestration-patterns.md) for the full pattern catalog and anti-patterns.
+Approved sequential execution is also supported: the main session runs `/build auto` under [the shared lifecycle contract](../references/task-lifecycle.md), delegating scoped work when useful and obtaining a fresh independent Reviewer for every behavior-changing slice in both default and auto modes. Named roles may fall back to fresh default agents with explicit contracts; unavailable independent review remains pending. See [references/orchestration-patterns.md](../references/orchestration-patterns.md) for the full pattern catalog and anti-patterns.
 
 ## Decision matrix
 
@@ -55,7 +55,7 @@ Is the work a single perspective on a single artifact?
 ├── Yes → Direct persona invocation
 └── No  → Are the sub-tasks independent (no shared mutable state, no ordering)?
          ├── Yes → Slash command with parallel fan-out (e.g. /ship)
-         └── No  → Sequential slash commands run by the user (/spec → /plan → /build → /test → /review)
+         └── No  → Manual lifecycle, or main-session execution of an approved plan (/build auto)
 ```
 
 ## Worked example: valid orchestration

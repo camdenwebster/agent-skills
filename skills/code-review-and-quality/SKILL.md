@@ -5,6 +5,10 @@ description: Conducts multi-axis code review. Use before merging any change. Use
 
 # Code Review and Quality
 
+## Shared workflow contract
+
+Follow [the shared task lifecycle](../../references/task-lifecycle.md) for project-selected file/tracker authority, existing approval, independent review, recovery and delivery policy. Its project-specific boundaries govern the generic examples below. Native work uses the consuming project's selected resources and approved verification commands; web work retains browser routes.
+
 ## Overview
 
 Multi-dimensional code review with quality gates. Every change gets reviewed before merge — no exceptions. Review covers five axes: correctness, readability, architecture, security, and performance.

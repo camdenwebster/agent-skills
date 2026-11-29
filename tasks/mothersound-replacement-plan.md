@@ -1,6 +1,6 @@
 # Keep / replace / drop migration plan
 
-Date: 2026-11-29. Status: **proposed for review; implementation and cutover are not authorized by this planning pass**. Source: the user's decision that agent-skills replaces mothersound-agents, and the [capability audit](mothersound-replacement-audit.md). Planning is tracked in [MOV-303](https://linear.app/mothersound/issue/MOV-303/audit-mothersound-agents-capabilities-and-plan-its-replacement-by), under MOV-250. Linear remains the task/status authority. The existing native adaptation plan and its unfinished issues are retained.
+Date: 2026-11-29. Status: **implementation approved on 2026-11-29; global cutover remains deferred**. Implementation is tracked in MOV-304 and ends in a PR to the personal fork. Source: the user's decision that agent-skills replaces mothersound-agents, and the [capability audit](mothersound-replacement-audit.md). Planning is tracked in [MOV-303](https://linear.app/mothersound/issue/MOV-303/audit-mothersound-agents-capabilities-and-plan-its-replacement-by), under MOV-250. Linear remains the task/status authority. The existing native adaptation plan and its unfinished issues are retained.
 
 ## Recommended end state
 
@@ -41,7 +41,7 @@ flowchart TD
 
 The full per-capability and 37-directory disposition is in the audit. “Keep externally” does not mean leaving a live link into a clone we intend to retire: rehome it from an authorized source or retain an archive until its owner decides otherwise.
 
-## Decisions proposed for approval
+## Approved decisions
 
 1. **Commands/main session own orchestration.** Implementation may stay in the main context for a small slice or use a scoped Coder when useful. Every completed behavior-changing slice in default or auto mode requires a fresh independent Reviewer. If that review cannot run, report it pending; do not self-approve. Personas remain workers, not a second router tree.
 2. **One requirements authority per project.** MovingBox uses Linear; file-based consumers retain their current supported spec/plan path. A recovery pointer never overrides the user, current issue state or approval. Neither absent nor stale state authorizes unrelated backlog work.
@@ -51,7 +51,7 @@ The full per-capability and 37-directory disposition is in the audit. “Keep ex
 
 ## Ordered work packages
 
-These are proposed implementation slices, not a second active task checklist. After approval, map them to existing MOV-250 work where applicable and file only genuine gaps in Linear. Do not bulk-complete or duplicate the current native backlog. If a slice grows beyond a focused change, split its contract, adapter and qualification work before implementation.
+These are implementation slices. MOV-304 owns the shared replacement; existing MOV-250 work remains authoritative for the wider native backlog. Do not bulk-complete or duplicate the current native backlog. If a slice grows beyond a focused change, split its contract, adapter and qualification work before implementation.
 
 ### 1. Reconcile the shared execution contract
 
@@ -136,6 +136,8 @@ Verification: final reference inventory, fresh-session resolution, selected scop
 
 Stop if source identity/provenance is ambiguous, a needed capability has no verified replacement/retention path, host discovery selects the wrong copy, independent review is unavailable, required artifacts/tests are incomplete, permissions/trust change unexpectedly, or unrelated user configuration would be overwritten. An environment/setup failure is not a skill failure. Keep old source/config snapshots available until the new installation and restore path are accepted. Never revive the disabled old Stop validator as a fallback.
 
-## Remaining decisions
+## Approved implementation boundary
 
-Recommended answers are explicit above; approve or revise them before implementation. The main choices are command-owned orchestration with optional Coder delegation, an explicit native project profile, and keeping optional tools/memory outside the shared core. Confirm the retained optional specialist list during the ownership inventory, choose a canary issue/fixture before its bounded run, and verify current host packaging at implementation time. No purchase, model change, broad eval campaign or scheduler work is required to approve this plan.
+The user approved the recommended answers and delegated implementation through a personal-fork PR. Upfront verification is deliberately limited to focused offline packaging, configuration, ownership/rollback and resource checks. Live host/model/native canaries above are deferred to the user’s next task; they remain prerequisites for declaring full adoption or retiring the old source. No actual global installation, MovingBox app changes, PR closure, merge or source retirement occurs in MOV-304.
+
+No further design decision is required for this PR. The main choices are command-owned orchestration with optional Coder delegation, an explicit native project profile, and keeping optional tools/memory outside the shared core. Review the retained optional specialist list during future cutover inventory and choose a real task before trial adoption. Those adoption choices do not block the implementation PR. No purchase, model change, broad eval campaign or scheduler work is required to approve this plan.

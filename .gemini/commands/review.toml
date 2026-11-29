@@ -3,14 +3,7 @@ description = "Conduct a five-axis code review — correctness, readability, arc
 prompt = """
 Invoke the code-review-and-quality skill.
 
-Review the current changes (staged or recent commits) across all five axes:
+Read `references/task-lifecycle.md` in the installed agent-skills source. Review the actual task diff against the selected file/tracker requirements, project policy and verification evidence across correctness, readability, architecture, security and performance. Load only relevant native or web specialists. Categorize findings as Critical, Required, Optional or Nit with file/line references and concrete fixes.
 
-1. **Correctness** — Does it match the spec? Edge cases handled? Tests adequate?
-2. **Readability** — Clear names? Straightforward logic? Well-organized?
-3. **Architecture** — Follows existing patterns? Clean boundaries? Right abstraction level?
-4. **Security** — Input validated? Secrets safe? Auth checked? (Use security-and-hardening skill)
-5. **Performance** — No N+1 queries? No unbounded ops? (Use performance-optimization skill)
-
-Categorize findings as Critical, Required, Optional, or Nit.
-Output a structured review with specific file:line references and fix recommendations.
+To satisfy the build gate, run this procedure in a fresh independent Reviewer context in default and auto modes. A fresh default agent with this role contract may substitute for an unavailable named persona. Main-session self-review does not satisfy independence; unavailable delegation leaves review pending. The command itself does not publish, waive tests or mark tracker work complete without evidence.
 """

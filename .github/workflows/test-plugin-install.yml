@@ -22,7 +22,7 @@ jobs:
       - name: Verify project-local native skill resources and routing
         run: |
           node scripts/validate-native-skills.js
-          node --test scripts/validate-native-skills-test.js
+          node --test scripts/validate-native-skills-test.js scripts/setup-project-test.js
 
       - name: Validate all skills
         run: node scripts/validate-skills.js
@@ -131,7 +131,7 @@ jobs:
         if: runner.os != 'Windows'
         run: |
           node scripts/validate-native-skills.js
-          node --test scripts/validate-native-skills-test.js
+          node --test scripts/validate-native-skills-test.js scripts/setup-project-test.js
 
       - name: Validate all skills
         run: node scripts/validate-skills.js
@@ -213,4 +213,4 @@ jobs:
         run: claude plugin marketplace list
 
       - name: Install plugin
-        run: claude plugin install agent-skills@addy-agent-skills --scope user
+        run: claude plugin install agent-skills@camden-agent-skills --scope user

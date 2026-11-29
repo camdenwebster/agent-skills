@@ -5,7 +5,7 @@ This repository is also a [Codex plugin](https://developers.openai.com/codex/plu
 ## Install
 
 ```bash
-codex plugin marketplace add addyosmani/agent-skills
+codex plugin marketplace add camdenwebster/agent-skills
 codex plugin add agent-skills@agent-skills
 ```
 
@@ -21,6 +21,8 @@ codex plugin add agent-skills@agent-skills
 ```
 
 ## This fork's project-local native workflow
+
+For another project, use the explicit [native project setup and migration guide](setup-migration.md). It installs project-local skills and thin lifecycle entrypoints from a recorded checkout; the core plugin alone does not install that profile.
 
 When working in this checkout, six pinned native specialists are also installed under `.agents/skills/`. Follow the [native role/task routing contract](native-skill-routing.md) and its exact paths. This is separate from installing the root plugin into another project: plugin consumers do not receive this local collection automatically. Global same-name skills may still appear; do not infer which source loaded from its name alone.
 

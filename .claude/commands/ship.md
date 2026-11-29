@@ -5,6 +5,8 @@ disable-model-invocation: true
 
 Invoke the agent-skills:shipping-and-launch skill.
 
+Read `references/task-lifecycle.md` in the installed agent-skills source. Apply project authority, independent review, evidence and delivery policy. A GO decision is preflight readiness, not publication authorization. Reuse approval already given for exact publication scope; verify required CI against the published head before claiming it passed.
+
 `/ship` is a **fan-out orchestrator**. It runs three specialist personas in parallel against the current change, then merges their reports into a single go/no-go decision with a rollback plan. The personas operate independently — no shared state, no ordering — which is what makes parallel execution safe and useful here.
 
 ## Phase A — Parallel fan-out
@@ -17,7 +19,7 @@ In Claude Code, each call passes `subagent_type` matching the persona's `name` f
 2. **`security-auditor`** — Run a vulnerability and threat-model pass. Check OWASP Top 10, secrets handling, auth/authz, dependency CVEs. Output the standard audit report.
 3. **`test-engineer`** — Analyze test coverage for the change. Identify gaps in happy path, edge cases, error paths, and concurrency scenarios. Output the standard coverage analysis.
 
-In other harnesses without an Agent tool, invoke each persona's system prompt sequentially and treat their outputs as if returned in parallel — the merge phase still works.
+In another host, resolve actual delegation capabilities. If a named persona is unavailable, spawn a fresh default agent with that persona's explicit role and report contract. Independent investigations may run sequentially if the host cannot parallelize. If fresh independent delegation is unavailable, report the required reviews pending; do not role-play their completion in the main context.
 
 Constraints (from Claude Code's subagent model):
 - Subagents cannot spawn other subagents — do not let one persona delegate to another.
@@ -66,7 +68,7 @@ Produce a single output:
 
 ## Rules
 
-1. The three Phase A personas run in parallel — never sequentially.
+1. Run Phase A independently, in parallel when supported; preserve fresh contexts with the documented fallback.
 2. Personas do not call each other. The main agent merges in Phase B.
 3. The rollback plan is mandatory before any GO decision.
 4. If any persona returns a Critical finding, the default verdict is NO-GO unless the user explicitly accepts the risk.

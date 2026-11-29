@@ -1,6 +1,6 @@
 # Agent Skills
 
-This fork also has a [project-local native workflow](docs/native-skill-routing.md): six pinned Swift/iOS specialists are routed by task for agents working in this checkout. This is separate from the reusable root plugin catalog.
+This personal fork adds a [shared engineering lifecycle](references/task-lifecycle.md) and an opt-in [native project setup](docs/setup-migration.md): six pinned Swift/iOS specialists and thin build/plan/QA/ship/resume/retro entrypoints for Claude and Codex. The root plugin retains the core catalog; use the setup helper for native resources. Upstream changes can still be synced into this fork.
 
 **Production-grade engineering skills for AI coding agents.**
 
@@ -40,7 +40,7 @@ Skills encode the workflows, quality gates, and best practices that senior engin
 
 In Claude Code these install as plugin commands. Where a built-in command has the same name, as `/review` does, use the namespaced form: `/agent-skills:review`.
 
-Want fewer manual steps once the spec exists? **`/build auto`** generates the plan and implements every task in a single approved pass — you approve the plan once, then it runs autonomously. It removes the human stepping *between* tasks, not the verification: every task is still test-driven and committed individually, and it pauses on failures or risky steps.
+Want fewer manual steps once the spec exists? **`/build auto`** generates the plan and implements every task in a single approved pass — you approve the plan once, then it runs autonomously. It removes the human stepping *between* tasks, not the verification: every behavior-changing slice still requires verification and fresh independent review. Commits follow the consuming project’s delivery policy, including any direct-main full-validation requirement, and execution pauses at real scope or authorization boundaries.
 
 Skills also activate automatically based on what you're doing — designing an API triggers `api-and-interface-design`, building UI triggers `frontend-ui-engineering`, and so on.
 
@@ -48,27 +48,16 @@ Skills also activate automatically based on what you're doing — designing an A
 
 ## Quick Start
 
-**Fastest path — any agent, one command.** The open [skills CLI](https://github.com/vercel-labs/skills) installs into 70+ agents (Claude Code, Cursor, Codex, Copilot, Cline, and more):
+**Install the complete workflow** with a plugin integration below, or use the [project setup helper](docs/setup-migration.md) for the opt-in native profile. These routes preserve the shared lifecycle and supporting resources.
+
+The [skills CLI](https://github.com/vercel-labs/skills) can browse or copy a named core skill:
 
 ```bash
-npx skills add addyosmani/agent-skills            # install all 26 skills
-npx skills add addyosmani/agent-skills --list     # browse before installing
+npx skills add camdenwebster/agent-skills --list
+npx skills add camdenwebster/agent-skills --skill interview-me
 ```
 
-Or grab individual skills:
-
-```bash
-npx skills add addyosmani/agent-skills --skill code-review-and-quality   # five-axis review before merge
-npx skills add addyosmani/agent-skills --skill interview-me              # requirements interrogation, one question at a time
-npx skills add addyosmani/agent-skills --skill test-driven-development   # red-green-refactor, enforced
-```
-
-> **Installing one skill?** A per-skill `npx` install copies only
-> `skills/<name>/`, not the repo-level `references/` directory. The skill still
-> works, but paths to supplementary shared checklists are unavailable. Use a
-> whole-repo integration, clone the repository, or copy the needed checklist into
-> a `references/` directory inside the installed skill. This portability gap is
-> tracked in [#361](https://github.com/addyosmani/agent-skills/issues/361).
+A per-skill copy omits the repository-level `references/` directory. It is **insufficient for the shared workflow**: build, planning, spec, review, testing, context and shipping skills require `references/task-lifecycle.md`. Use a plugin, a complete checkout integration or the project helper for those skills. Do not treat a missing contract as optional or silently skip it. Native lifecycle templates also require the helper rather than recursive installation of every `SKILL.md` in this fork. See the upstream [resource portability issue](https://github.com/addyosmani/agent-skills/issues/361).
 
 Prefer a native integration? Pick your tool below.
 
@@ -78,14 +67,14 @@ Prefer a native integration? Pick your tool below.
 **Marketplace install:**
 
 ```
-/plugin marketplace add addyosmani/agent-skills
-/plugin install agent-skills@addy-agent-skills
+/plugin marketplace add camdenwebster/agent-skills
+/plugin install agent-skills@camden-agent-skills
 ```
 
 > **SSH errors?** The marketplace clones repos via SSH. If you don't have SSH keys set up on GitHub, either [add your SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) or use the full HTTPS URL to force HTTPS cloning during the marketplace-add step:
 > ```bash
-> /plugin marketplace add https://github.com/addyosmani/agent-skills.git
-> /plugin install agent-skills@addy-agent-skills
+> /plugin marketplace add https://github.com/camdenwebster/agent-skills.git
+> /plugin install agent-skills@camden-agent-skills
 > ```
 >
 > If `/plugin install` still fails with `git@github.com: Permission denied (publickey)` on Windows or macOS, the recommended workaround is to configure Git once to rewrite GitHub SSH URLs to HTTPS for subprocess clones:
@@ -96,7 +85,7 @@ Prefer a native integration? Pick your tool below.
 **Local / development:**
 
 ```bash
-git clone https://github.com/addyosmani/agent-skills.git
+git clone https://github.com/camdenwebster/agent-skills.git
 claude --plugin-dir /path/to/agent-skills
 ```
 
@@ -117,13 +106,13 @@ Install as a native plugin for skills and subagents. In affected Antigravity CLI
 **Install from the repo:**
 
 ```bash
-agy plugin install https://github.com/addyosmani/agent-skills.git
+agy plugin install https://github.com/camdenwebster/agent-skills.git
 ```
 
 **Install from a local clone:**
 
 ```bash
-git clone https://github.com/addyosmani/agent-skills.git
+git clone https://github.com/camdenwebster/agent-skills.git
 agy plugin install ./agent-skills
 ```
 
@@ -137,7 +126,7 @@ Install as native skills for auto-discovery, or add to `GEMINI.md` for persisten
 **Install from the repo:**
 
 ```bash
-gemini skills install https://github.com/addyosmani/agent-skills.git --path skills
+gemini skills install https://github.com/camdenwebster/agent-skills.git --path skills
 ```
 
 **Install from a local clone:**
@@ -184,8 +173,8 @@ Using the standalone `copilot` CLI? Install it as a plugin — see [docs/copilot
 Install as a native Codex plugin (Codex CLI v0.122+):
 
 ```bash
-codex plugin marketplace add addyosmani/agent-skills
-codex plugin add agent-skills@agent-skills
+codex plugin marketplace add camdenwebster/agent-skills
+codex plugin add agent-skills@camden-agent-skills
 ```
 
 The first command registers the marketplace; the second installs the plugin. Codex reads the root `skills/` directory directly through `.codex-plugin/plugin.json`. Once installed, invoke skills in chat using `@` (e.g., `@spec-driven-development`). See [docs/codex-setup.md](docs/codex-setup.md) for local installation and troubleshooting.
@@ -198,9 +187,9 @@ The first command registers the marketplace; the second installs the plugin. Cod
 Install natively with the built-in `cmd skills` command. Command Code clones the repo, discovers every `SKILL.md`, and installs into `.commandcode/skills/`:
 
 ```bash
-cmd skills add addyosmani/agent-skills            # pick skills to install (project)
-cmd skills add addyosmani/agent-skills --global   # install for all projects (~/.commandcode/skills/)
-cmd skills add addyosmani/agent-skills -s spec-driven-development  # install a specific skill
+cmd skills add camdenwebster/agent-skills            # pick skills to install (project)
+cmd skills add camdenwebster/agent-skills --global   # install for all projects (~/.commandcode/skills/)
+cmd skills add camdenwebster/agent-skills -s spec-driven-development  # install a specific skill
 ```
 
 Installed skills show up in the TUI slash menu, e.g. `/spec-driven-development`. See [docs/commandcode-setup.md](docs/commandcode-setup.md).
