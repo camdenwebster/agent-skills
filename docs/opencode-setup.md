@@ -23,14 +23,14 @@ After either step, create your own project-local `AGENTS.md` and, if you want th
 The fastest path is the open [`skills` CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add addyosmani/agent-skills            # install selected skills
-npx skills add addyosmani/agent-skills --list     # browse before installing
+npx skills add camdenwebster/agent-skills            # install selected skills
+npx skills add camdenwebster/agent-skills --list     # browse before installing
 ```
 
 Install a single skill:
 
 ```bash
-npx skills add addyosmani/agent-skills --skill spec-driven-development
+npx skills add camdenwebster/agent-skills --skill spec-driven-development
 ```
 
 By default `npx skills` installs into a tool-specific directory (often `.claude/skills/` or a shared location). OpenCode will discover skills placed there because it reads `.claude/skills/<name>/SKILL.md` and the generic `.agents/skills/<name>/SKILL.md` paths.
@@ -42,14 +42,14 @@ mkdir -p .opencode/skills
 cp -r .claude/skills/<skill-name> .opencode/skills/
 ```
 
-> **Note:** Per-skill installs copy only the skill directory itself. If a skill references shared files under `references/`, copy those into the installed skill directory or install the whole pack. See [#361](https://github.com/addyosmani/agent-skills/issues/361) for background.
+> **Note:** A per-skill copy omits shared resources. Workflow skills require `references/task-lifecycle.md`; use the complete checkout integration below so that contract is reachable. An isolated skill copy is insufficient for the shared workflow. See [#361](https://github.com/addyosmani/agent-skills/issues/361).
 
 ### Option 2: Clone this repository
 
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/addyosmani/agent-skills.git
+git clone https://github.com/camdenwebster/agent-skills.git
 ```
 
 2. Copy the desired skills into one of the OpenCode skill discovery paths.
@@ -251,7 +251,7 @@ These rules are enforced by your project's `AGENTS.md`, not by the copy of the s
 
 ## Summary
 
-1. Install the skills you need, either with `npx skills add addyosmani/agent-skills` or by copying them from a clone of this repository into `.opencode/skills/` (project), `~/.config/opencode/skills/` (global), or a cross-compatible path such as `.claude/skills/` / `.agents/skills/`.
+1. Install the skills you need, either with `npx skills add camdenwebster/agent-skills` or by copying them from a clone of this repository into `.opencode/skills/` (project), `~/.config/opencode/skills/` (global), or a cross-compatible path such as `.claude/skills/` / `.agents/skills/`.
 2. Create your own project-local `AGENTS.md` with the rules and intent mapping above.
 3. OpenCode discovers the skills and your `AGENTS.md` guides the agent to invoke them.
 4. Optionally add `.opencode/commands/*.md` for explicit slash commands.

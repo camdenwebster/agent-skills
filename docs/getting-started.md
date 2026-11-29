@@ -18,7 +18,7 @@ Each skill is a Markdown file (`SKILL.md`) that describes a specific engineering
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/addyosmani/agent-skills.git
+git clone https://github.com/camdenwebster/agent-skills.git
 ```
 
 ### 2. Choose a skill
@@ -162,13 +162,7 @@ The `references/` directory contains supplementary checklists:
 
 Load a reference when you need detailed patterns beyond what the skill covers.
 
-If you install one skill with `npx skills add ... --skill <name>`, only the
-selected `skills/<name>/` directory is copied. The skill still works, but paths
-to supplementary checklists in the repo-level `references/` directory are
-unavailable. Use a whole-repo integration, clone the repository, or copy the
-needed checklist into a `references/` directory inside the installed skill.
-This portability gap is tracked in
-[addyosmani/agent-skills#361](https://github.com/addyosmani/agent-skills/issues/361).
+A named per-skill copy omits the repository-level `references/` directory. The shared lifecycle is mandatory for workflow skills that link to it; an isolated copy is insufficient. Use a plugin, complete-checkout integration or the [native project setup helper](setup-migration.md) so `references/task-lifecycle.md` and the supporting resources are reachable. Do not silently skip a missing contract. See the upstream [resource portability issue](https://github.com/addyosmani/agent-skills/issues/361).
 
 ## Spec and task artifacts
 

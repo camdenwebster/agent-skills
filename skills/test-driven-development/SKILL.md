@@ -5,6 +5,10 @@ description: Drives development with tests using the red-green-refactor loop. Us
 
 # Test-Driven Development
 
+## Shared workflow contract
+
+Follow [the shared task lifecycle](../../references/task-lifecycle.md) for project-selected file/tracker authority, existing approval, independent review, recovery and delivery policy. Its project-specific boundaries govern the generic examples below. Native work uses the consuming project's selected resources and approved verification commands; web work retains browser routes.
+
 ## Overview
 
 Write a failing test before writing the code that makes it pass. For bug fixes, reproduce the bug with a test before attempting a fix. Tests are proof — "seems right" is not done. A codebase with good tests is an AI agent's superpower; a codebase without tests is a liability.

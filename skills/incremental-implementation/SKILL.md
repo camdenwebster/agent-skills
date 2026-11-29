@@ -5,6 +5,10 @@ description: Delivers changes incrementally in thin, verifiable slices. Use when
 
 # Incremental Implementation
 
+## Shared workflow contract
+
+Follow [the shared task lifecycle](../../references/task-lifecycle.md) for project-selected file/tracker authority, existing approval, independent review, recovery and delivery policy. Its project-specific boundaries govern the generic examples below. Native work uses the consuming project's selected resources and approved verification commands; web work retains browser routes.
+
 ## Overview
 
 Build in thin vertical slices — implement one piece, test it, verify it, then expand. Avoid implementing an entire feature in one pass. Each increment should leave the system in a working, testable state. This is the execution discipline that makes large features manageable.
@@ -38,7 +42,7 @@ For each slice:
 1. **Implement** the smallest complete piece of functionality
 2. **Test** — run the test suite (or write a test if none exists)
 3. **Verify** — confirm the slice works as expected (tests pass, build succeeds, manual check)
-4. **Commit** -- save your progress with a descriptive message (see `git-workflow-and-versioning` for atomic commit guidance)
+4. **Review and checkpoint** — obtain fresh independent review for behavior changes, then commit at the project's delivery boundary. PR policy permits slice commits; direct-main policy requires full declared validation, upstream recheck/revalidation and one issue/delivery-unit commit. Never force-push.
 5. **Move to the next slice** — carry forward, don't restart
 
 ## Slicing Strategies
@@ -206,7 +210,7 @@ After each increment, verify with the repository's own commands (see the test-dr
 - [ ] Type checking passes, where the stack has one (`npx tsc --noEmit`, `mypy`, ...)
 - [ ] Linting passes (the repository's lint command)
 - [ ] The new functionality works as expected
-- [ ] The change is committed with a descriptive message
+- [ ] The change is checkpointed or committed at the project-defined delivery boundary
 
 **Note:** Run each verification command after a change that could affect it. After a successful run, don't repeat the same command unless the code has changed since — re-running on unchanged code adds no information.
 
@@ -238,11 +242,11 @@ After each increment, verify with the repository's own commands (see the test-dr
 
 After completing all increments for a task:
 
-- [ ] Each increment was individually tested and committed
+- [ ] Each increment was tested and independently reviewed where behavior changed; commits respect the project delivery unit
 - [ ] The full test suite passes
 - [ ] The build is clean
 - [ ] The feature works end-to-end as specified
-- [ ] No uncommitted changes remain
+- [ ] Owned changes are delivered or explicitly reported pending; unrelated work is preserved
 
 ## See Also
 

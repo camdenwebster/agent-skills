@@ -5,6 +5,10 @@ description: Prepares production launches. Use when preparing to deploy to produ
 
 # Shipping and Launch
 
+## Shared workflow contract
+
+Follow [the shared task lifecycle](../../references/task-lifecycle.md) for project-selected file/tracker authority, existing approval, independent review, recovery and delivery policy. Its project-specific boundaries govern the generic examples below. Native work uses the consuming project's selected resources and approved verification commands; web work retains browser routes.
+
 ## Overview
 
 Ship with confidence. The goal is not just to deploy — it's to deploy safely, with monitoring in place, a rollback plan ready, and a clear understanding of what success looks like. Every launch should be reversible, observable, and incremental.

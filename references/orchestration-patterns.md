@@ -32,12 +32,12 @@ user → code-reviewer → report → user
 A slash command that wraps one persona with the project's skills. Saves the user from re-explaining the workflow every time.
 
 ```
-/review → code-reviewer (with code-review-and-quality skill) → report
+/webperf → web-performance-auditor → report
 ```
 
 **Use when:** the same single-persona invocation happens repeatedly with the same setup.
 
-**Examples in this repo:** `/review`, `/test`, `/code-simplify`.
+**Examples in this repo:** `/webperf` and `/a11y`. `/review`, `/test` and `/code-simplify` are skill entrypoints; they do not automatically imply a persona wrapper. Review satisfying the build gate must be delegated to a fresh independent context.
 
 **Cost:** same as direct invocation. The slash command is just a saved prompt.
 
@@ -87,9 +87,9 @@ user runs:  /spec  →  /plan  →  /build  →  /test  →  /review  →  /ship
 
 **Examples in this repo:** the entire DEFINE → PLAN → BUILD → VERIFY → REVIEW → SHIP lifecycle.
 
-**Cost:** one sub-agent context per step. Free for the orchestration layer because there is no orchestrator agent.
+**Cost:** one main-session skill execution per step, plus any explicitly requested independent workers/reviewers. There is no extra router persona.
 
-**Why not automate it:** an LLM "lifecycle orchestrator" would (a) lose nuance between steps because it has to summarize for hand-off, (b) skip the human checkpoints that catch wrong-direction work early, and (c) double the token cost via paraphrasing turns.
+**Approved automatic variant:** `/build auto` keeps orchestration in the main session and follows the accepted dependency plan under [the shared lifecycle contract](task-lifecycle.md). It reuses unchanged-scope approval, passes exact requirements to scoped delegates, and requires independent review and project checks for each behavior-changing slice. It stops at real scope/authorization boundaries. This does not require a router persona or a new global Lead.
 
 ---
 
@@ -272,7 +272,7 @@ Do **not** rebuild this as a `/debug` slash command that fans out subagents. Sub
 
 - Production-bound verdict on a known diff → use `/ship` (subagents).
 - One specialist perspective on one artifact → direct persona invocation.
-- Sequential lifecycle (spec → plan → build) → user-driven slash commands (Pattern 4).
+- Sequential lifecycle (spec → plan → build) → manual commands or approved main-session auto execution (Pattern 4).
 - Read-heavy research with a small digest → built-in `Explore` subagent.
 
 Reach for Agent Teams only when teammates **need** to challenge each other to produce the right answer.
@@ -315,7 +315,7 @@ A `code-reviewer` that internally invokes `security-auditor` when it sees auth c
 
 ### C. Sequential orchestrator that paraphrases
 
-An agent that calls `/spec`, then `/plan`, then `/build`, etc. on the user's behalf.
+An extra router persona that calls `/spec`, then `/plan`, then `/build`, paraphrasing each result while bypassing required scope approval. Main-session execution of an already approved plan is supported by Pattern 4.
 
 **Why it fails:**
 - Loses the human checkpoints that catch wrong-direction work
@@ -323,7 +323,7 @@ An agent that calls `/spec`, then `/plan`, then `/build`, etc. on the user's beh
 - Doubles token cost: orchestrator turn + sub-agent turn for every step
 - Removes user agency at exactly the points where judgment matters most
 
-**What to do instead:** keep the user as the orchestrator. Document the recommended sequence in `README.md` and let users invoke it.
+**What to do instead:** keep orchestration in the user/main session. Use manual commands or the approved auto variant and preserve source requirements, independent review and project delivery policy.
 
 ---
 
@@ -350,7 +350,7 @@ Is the work one perspective on one artifact?
 └── No  → Will the same composition repeat?
          ├── No  → Direct invocation, ad hoc. Stop.
          └── Yes → Are sub-tasks independent?
-                  ├── No  → Sequential slash commands run by user (Pattern 4).
+                  ├── No  → Manual lifecycle or approved main-session auto execution (Pattern 4).
                   └── Yes → Parallel fan-out with merge (Pattern 3).
                            Validate against the checklist above.
                            If any check fails → fall back to single-persona command (Pattern 2).
